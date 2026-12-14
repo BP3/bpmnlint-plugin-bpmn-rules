@@ -26,6 +26,15 @@ CI (`.github/workflows/build-project.yml`) runs lint, unit tests, `npm audit --o
 - Keep the BP3 licence header that every source file starts with.
 - Rules shipped in this package are referenced as `@BP3/bpmnlint-plugin-bpmn-rules/<rule-name>`. The `@BP3` scope is case-sensitive. See the README for the "cannot resolve rule" pitfalls.
 
+## Camunda version rulesets
+
+`index.js` has a `camunda-8-x-recommended` and `camunda-8-x-strict` ruleset for each supported Camunda minor version. Each one builds on the version before it and changes only the severities that differ. `recommended` and `strict` point at the newest released version.
+
+- This package ships only BP3's own rules. It never includes or depends on Camunda's compatibility rules (`bpmnlint-plugin-camunda-compat`), not even as a devDependency. The `camunda-lint` project is what combines the two.
+- Add rulesets for a new Camunda minor when it's released. Camunda releases minors every April and October, and nothing in this repo tracks it automatically, so check the release notes and announcements on docs.camunda.io for changes that affect our rules.
+- With no severity changes, the new version is a copy of the previous one, e.g. `ruleArrays['camunda-8-10-strict'] = [...ruleArrays['camunda-8-9-strict']]`. Add both `-recommended` and `-strict`, and move `recommended`/`strict` to point at them.
+- Update the wiki at the same time. The Camunda-Versioning and Predefined-Rulesets pages name the latest version, and every rule page has a ruleset table that marks the latest version as `(default)`.
+
 ## Dependencies and Renovate
 
 Most commits on `main` are Renovate PRs, so `main` moves often. Branch from a freshly pulled `main`, and check whether it has moved again before opening a PR.
