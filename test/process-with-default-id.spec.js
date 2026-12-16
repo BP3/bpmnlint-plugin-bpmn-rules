@@ -41,7 +41,7 @@ verifyRule(__filename, {
       report: [
         {
           id: 'Process_1s1qrpb',
-          message: 'Artifact has a default id. Please provide a significant id!',
+          message: 'Process has a default id. Please provide a significant id!',
         },
       ],
     },
