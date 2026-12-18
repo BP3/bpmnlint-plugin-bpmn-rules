@@ -14,14 +14,14 @@ const { isAny } = require('bpmnlint-utils');
 const { isDefaultIdOrName } = require('./helper');
 
 /**
- * Rule that reports whether an artifact does not have a significant id (applies to: Gateway)
+ * Rule that reports whether a gateway does not have a significant id (applies to: Gateway)
  */
 module.exports = function () {
   function check(node, reporter) {
     if (isAny(node, ['bpmn:Gateway'])) {
       //output
       if (isDefaultIdOrName('Gateway', node.id)) {
-        reporter.report(node.id, 'Artifact has a default id. Please provide a significant id!');
+        reporter.report(node.id, 'Gateway has a default id. Please provide a significant id!');
       }
     }
   }

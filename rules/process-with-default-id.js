@@ -14,14 +14,14 @@ const { isAny } = require('bpmnlint-utils');
 const { isDefaultIdOrName } = require('./helper');
 
 /**
- * Rule that reports whether an artifact does not have a significant id (applies to: Processes)
+ * Rule that reports whether a process does not have a significant id (applies to: Processes)
  */
 module.exports = function () {
   function check(node, reporter) {
     if (isAny(node, ['bpmn:Process'])) {
       //output
       if (isDefaultIdOrName('Process', node.id)) {
-        reporter.report(node.id, 'Artifact has a default id. Please provide a significant id!');
+        reporter.report(node.id, 'Process has a default id. Please provide a significant id!');
       }
     }
   }

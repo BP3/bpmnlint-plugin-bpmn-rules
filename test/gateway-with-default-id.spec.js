@@ -37,7 +37,7 @@ verifyRule(__filename, {
       report: [
         {
           id: 'Gateway_0hdljrh',
-          message: 'Artifact has a default id. Please provide a significant id!',
+          message: 'Gateway has a default id. Please provide a significant id!',
         },
       ],
     },
